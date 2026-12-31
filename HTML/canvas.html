@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Simple HTML Canvas Design</title>
+  </head>
+  <body>
+    <canvas id="mycanvas" width="400" height="300"></canvas>
+    <script>
+      var canvas = document.getElementById("mycanvas");
+      var c = canvas.getContext("2d");
+
+      // draw circle
+      c.beginPath();
+      c.arc(200, 160, 45, 0, Math.PI * 2);
+      c.fillStyle = "orange";
+      c.fill();
+
+      // Draw Traingle
+      c.beginPath();
+      c.moveTo(0, 200);
+      c.lineTo(120, 90);
+      c.lineTo(250, 200);
+      c.fillStyle = "green";
+      c.fill();
+
+      //Draw Rectangle
+      c.fillStyle = "red";
+      c.fillRect(0, 200, 400, 100);
+
+      //add Text
+      c.fillStyle = "blue";
+      c.font = "bold 18px sans-serif";
+      c.fillText("HTML% Canvas Art", 20, 35);
+
+      //draw gradient
+      const sky = c.creatLinearGradient(0, 0, 0, 200);
+      sky.addColorStop(0, "blue");
+      sky.addColorStop(1, "blue");
+      c.fillStyle = sky;
+      c.fillRect(0, 0, 400, 200);
+    </script>
+  </body>
+</html>

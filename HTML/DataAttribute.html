@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Custom Data Attribute</title>
+    <style>
+      h2 {
+        text-align: center;
+        background-color: wheat;
+        color: rgb(5, 5, 5);
+      }
+      h3 {
+        text-align: center;
+        background-color: antiquewhite;
+        color: black;
+      }
+      body[data-theme="dark"] {
+        background-color: dark black;
+        color: #b74242;
+      }
+    </style>
+  </head>
+  <body data-light="light">
+    <h2>Welcome</h2>
+    <p>
+      Click the button below to toggle the page theme using a data Attribute.
+    </p>
+    <button onclick="toggleTheme()">Switch Theme</button>
+    <script>
+      function toggleTheme() {
+        var body = document.body;
+        if (body.dataset.theme === "light") {
+          body.dataset.theme = "dark";
+        } else {
+          body.dataset.theme = "light";
+        }
+      }
+    </script>
+    <h3>Menu</h3>
+
+    <div class="item">
+      <span>Coffee - 150</span>
+      <button data-name=" coffee" onclick="addToCart(this)">Add</button>
+    </div>
+    <br />
+    <div class="item">
+      <span>Sandwich - 250</span>
+      <button data-name=" Sandwich" onclick="addToCart(this)">Add</button>
+    </div>
+    <br />
+    <div class="item">
+      <span>Egg-Puff - 100</span>
+      <button data-name=" Egg-Puff" onclick="addToCart(this)">Add</button>
+    </div>
+    <script>
+      function addToCart(button) {
+        var itemlist = button.getAttribute("data-name");
+        alert(button.innerHTML + itemlist + " is added to cart.");
+      }
+    </script>
+  </body>
+</html>

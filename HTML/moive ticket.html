@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moive Ticket</title>
+  </head>
+  <body style="margin: 0; background-color: #f2f2f2; font-family: Arial">
+    <h1 style="border: black; background-color: coral; text-align: center">
+      Moive Ticket Booking
+    </h1>
+    <form
+      onsubmit="
+        alert('Ticket booked successfully!');
+        return false;
+      "
+      action="#"
+      method="post"
+      style="
+        width: 320px;
+        margin: 0 auto;
+        padding: 20px;
+        border: 1px solid #cccccc;
+        background-color: #ffffff;
+        text-align: center;
+      "
+    >
+      <div>
+        <label for="name">Name:</label>
+        <input type="text" name="name" id="name" required />
+      </div>
+      <br />
+      <div>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+      <br />
+      <div>
+        <label for="Phone">Phone Number:</label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          pattern="[0-9]{10}"
+          placeholder="10-digit nummber"
+          required
+        />
+      </div>
+      <br />
+      <div>
+        <label for="moive">Select Moive:</label>
+        <select name="moive" id="moive" required>
+          <option value="" disabled selected>-- Choose a moive --</option>
+          <option value="pushpa2">pushpa 2</option>
+          <option value="kalki">Kalki 2898 AD</option>
+          <option value="devara">Devara</option>
+        </select>
+      </div>
+      <br />
+      <div>
+        <label>Show Time:</label><br />
+        <input type="radio" name="showtime" value="10:30 AM" required /> 10:30
+        AM <input type="radio" name="showtime" value="02:15 PM" /> 02:15 PM
+        <input type="radio" name="showtime" value="06:00 PM" /> 06:00 PM
+        <input type="radio" name="showtime" value="09:45 PM" /> 09:45 PM
+      </div>
+      <br />
+      <div>
+        <label>Seat Preference:</label><br />
+        <input type="checkbox" name="seat" value="Front" /> Front
+        <input type="checkbox" name="seat" value="Middle" /> Middle
+        <input type="checkbox" name="seat" id="Balcony" /> Balcony
+        <input type="checkbox" name="seat" id="Recliner" /> Recliner
+      </div>
+      <br />
+      <div>
+        <input type="submit" value="Submit" />
+        <input type="reset" value="Reset" />
+      </div>
+      <br />
+    </form>
+  </body>
+</html>
